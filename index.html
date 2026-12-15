@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Can two matching totals hide a difference?">
+<meta property="og:description" content="Compare four Egyptian urea codes in English or Arabic and download the calculations.">
+<meta property="og:type" content="website">
+<meta name="description" content="Compare four Egyptian urea codes line by line. Try an illustrative order or the 2025 EU import mix. An English and Arabic teaching tool by Omar Hamdy.">
+<title>Can two matching totals hide a difference? | Omar Hamdy</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="seal.svg" type="image/svg+xml">
+<script src="math.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+<a class="brand" href="https://omarhamdy.com/" data-ar="عمر حمدي">Omar Hamdy</a>
+<span class="series" data-ar="مصر   /   اليوريا   /   حساب الانبعاثات">Egypt &nbsp; / &nbsp; Urea &nbsp; / &nbsp; Emissions</span>
+<button id="lang" lang="ar" type="button">العربية</button>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="eyebrow" data-ar="مراجعة أرقام آلية تعديل الكربون على الحدود">A CBAM arithmetic check</div>
+<h1 data-ar="هل تتطابق الحصيلة وتختلف الأرقام؟">Can two matching totals hide a difference?</h1>
+<p class="lead" data-ar="جرّب طلبية افتراضية من نوعين من اليوريا المصرية. قارن مجموع الانبعاثات المباشرة وغير المباشرة بالإجمالي المنشور لكل بند. ثم غيّر الكميات.">Start with two Egyptian urea products. Compare the sum of the displayed direct and indirect figures with the published total on each line. Then change the order.</p>
+</div><img src="seal.svg" width="124" height="124" alt="">
+</div>
+<noscript>This worksheet needs JavaScript. <a href="https://github.com/Omarhamdii87/cbam-egypt-data/discussions/5">Read the calculation as text.</a></noscript>
+<div class="chooser" role="group" aria-labelledby="scenarios">
+<strong id="scenarios" data-ar="جرّب">Try</strong>
+<button data-order="equal" aria-pressed="true" data-ar="بندان من ١٠٠ طن">Two 100 t lines</button>
+<button data-order="double" aria-pressed="false" data-ar="١٠٠ و٢٠٠ طن">100 t and 200 t</button>
+<button data-order="trade" aria-pressed="false" data-ar="واردات الاتحاد الأوروبي في ٢٠٢٥">2025 EU import mix</button>
+</div>
+<button type="button" id="showNet" class="jump"><span data-ar="عرض صافي الفرق ↓">See the net difference ↓</span><bdi id="quick"></bdi></button>
+<div class="sheet">
+<section class="left" aria-labelledby="order">
+<div class="section-title"><h2 id="order" tabindex="-1" data-ar="الكميات">Quantities</h2><span class="tag" id="preset"></span></div>
+<p class="small" id="help" data-ar="أدخل الوزن بالأطنان حتى ثلاث منازل عشرية، دون فواصل للآلاف. تُحسب الأرقام على جهازك.">Enter tonnes with up to three decimal places, without thousands separators. The calculation stays on your device.</p>
+<div class="head"><strong data-ar="الرمز والمعاملات">CN code and factors</strong><strong data-ar="طن من اليوريا">Tonnes of urea</strong></div>
+<div id="rows"></div>
+<div class="total"><strong data-ar="إجمالي وزن الطلبية">Total product mass</strong><bdi id="mass"></bdi></div>
+<p class="small" data-ar="تظهر تحت كل رمز الأرقام المباشرة وغير المباشرة ثم الإجمالي المنشور، بطن مكافئ ثاني أكسيد الكربون لكل طن من المنتج.">Under each code, direct + indirect versus the published total, in tCO₂e per tonne of product.</p>
+<p id="error" role="alert" hidden></p>
+</section>
+<section class="right" aria-labelledby="compare">
+<h2 id="compare" tabindex="-1" data-ar="أين يظهر الفرق؟">Where is the difference?</h2>
+<div id="result">
+<div class="pair">
+<div><span data-ar="مجموع المكوّنين (tCO₂e)">Sum of components (tCO₂e)</span><bdi id="parts"></bdi></div>
+<div><span data-ar="الإجمالي المنشور (tCO₂e)">Published total (tCO₂e)</span><bdi id="published"></bdi></div>
+</div>
+<div class="axislabel" data-ar="مجموع المكوّنين ناقص الإجمالي المنشور، بطن مكافئ ثاني أكسيد الكربون">Component sum minus published total, in tCO₂e</div>
+<div id="chart" dir="ltr"></div>
+<div class="balance"><strong data-ar="صافي الفرق">Net difference</strong><bdi id="net"></bdi></div>
+<p id="explain" role="status"></p>
+<button id="back" type="button" class="jump" data-ar="تعديل الكميات ↑">Change the quantities ↑</button>
+</div>
+<p hidden id="empty" data-ar="راجع الكميات المظلّلة لإظهار النتائج.">Check the marked quantities to see the result.</p>
+</section>
+</div>
+<div id="caution">
+<strong data-ar="حدود المثال">What this tests</strong>
+<div><p id="mix" hidden data-ar="نطبّق معاملات نسخة نوفمبر ٢٠٢٦ على واردات الاتحاد الأوروبي من مصر في ٢٠٢٥ لاختبار أثر توزيع الكميات. استبعدنا ٢٢٠ كجم غير محددة الرمز التفصيلي.">The trade example applies the November 2026 factors to 2025 EU imports from Egypt to test the effect of the mix. It excludes 220 kg without a specific eight-digit code.</p>
+<p data-ar="هذه مقارنة حسابية فقط. لا تحدد الانبعاثات الفعلية للمصنع أو عدد الشهادات أو المبالغ المستحقة. لا تبيّن الأرقام المعروضة وحدها سبب اختلافها.">This compares arithmetic only. It cannot establish actual plant emissions, certificate quantities or a payment due. The displayed figures alone do not explain why they differ.</p></div>
+</div>
+<div class="actions">
+<button id="download" class="primary" data-ar="نزّل الحسابات بصيغة CSV">Download row calculations</button>
+<button id="ask" data-ar="انسخ سؤالاً للمشتري">Copy a question for the buyer</button>
+<button id="print" data-ar="اطبع النتيجة">Print the result</button>
+</div>
+<p aria-live="polite" id="status"></p>
+<textarea hidden id="manual" readonly aria-label="Question / السؤال"></textarea>
+<details><summary data-ar="أعد الحساب من المصادر">Repeat the calculation from the sources</summary>
+<div class="method">
+<p data-ar="اقرأ الأرقام تحت كل رمز من اليسار إلى اليمين. اطرح الإجمالي المنشور من مجموع الرقمين الظاهرين واضرب الفرق في وزن المنتج بالأطنان. الموجب يعني أن مجموع المكوّنين أكبر.">Read each expression left to right. Add the two displayed factors, subtract the published total, then multiply by the tonnes on that line. A positive difference means the component sum is higher.</p>
+<p data-ar="في بند 31021015، تعطينا ١٠٠ طن حاصل ٧٤ بدلاً من ٧٥. وفي بند 31021019 نحصل على ١٤٠ بدلاً من ١٣٩. نعتمد الكيلوجرامات وأجزاء المئة في الحساب للحفاظ على الدقة.">For 100 t of 31021015 the figures give 74 versus 75. For 100 t of 31021019 they give 140 versus 139. Calculations use whole kilograms and hundredths of a factor to avoid intermediate rounding. CSV rows retain five decimal places in tCO₂e.</p>
+<p data-ar="في جدول يوروستات ٢٠٢٥، اقسم الكميات بوحدة ١٠٠ كجم على عشرة لتحصل على الأطنان. مجموع الرموز الأربعة هو ٣٬٢٩٧٬١٧٥٫٥١٢ طن. الفرق عن البند الرئيسي هو ٠٫٢٢٠ طن مسجّلة تحت 310210XX. لا نضيف البند الرئيسي إلى فروعه.">In the 2025 Comext extract divide quantities in 100 kg units by ten. The four numeric lines sum to 3,297,175.512 t. The remaining 0.220 t under 310210XX accounts for the difference from the parent code 310210. Do not add the parent to its children.</p>
+<p data-ar="استعنت بالذكاء الاصطناعي في كتابة البرمجيات واختبارها. للتدقيق المستقل، اطلب مقارنة البنود الأربعة في الملفين العامين دون تقريب وسيط، ثم طابق كل نتيجة مع الصف الأصلي.">AI assisted with coding and testing. To check the public files independently, ask an assistant to match the four numeric codes, convert the raw masses and compare the two sums without rounding. Verify each row against its original entry.</p>
+</div></details>
+<section class="notes"><h2 data-ar="المصادر">Sources</h2>
+<p data-ar="إعداد عمر حمدي، نسخة البيانات بتاريخ ٢٩ نوفمبر ٢٠٢٦. معاملات مصر من المفوضية الأوروبية. أوزان ٢٠٢٥ من يوروستات، تحديث ١٣ نوفمبر ٢٠٢٦.">Compiled by Omar Hamdy, release of 29 November 2026. Egypt factors from the European Commission. 2025 weights from Eurostat Comext DS-045409, updated 13 November 2026.</p>
+<div class="links">
+<a href="https://github.com/Omarhamdii87/cbam-egypt-data/blob/178c7e72fdf5fa1d4bc088908a34cd30771628c8/data/cbam-cn-codes-egypt-2026.csv" data-ar="معاملات مصر">Egypt factors</a>
+<a href="https://github.com/Omarhamdii87/cbam-egypt-data/blob/178c7e72fdf5fa1d4bc088908a34cd30771628c8/data/comext-ds-045409-eg-2025-extract.csv" data-ar="أوزان التجارة">Comext weights</a>
+<a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en" data-ar="المفوضية الأوروبية">European Commission</a>
+<a href="https://doi.org/10.5281/zenodo.23898571" data-ar="سجل البيانات">Dataset DOI</a>
+<a href="https://omarhamdy.com/research/" data-ar="أبحاث أخرى">More research</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+<p data-ar="البيانات الأصلية © الاتحاد الأوروبي. اختيرت أربعة بنود وحُوّلت وحدات الوزن وأضيفت مقارنة حسابية.">Source data © European Union. Four codes selected, quantities converted and comparisons calculated.</p>
+</section>
+</main>
+<footer><a href="https://omarhamdy.com/">omarhamdy.com</a><a href="https://github.com/Omarhamdii87/cbam-egypt-data/discussions/5" data-ar="ناقش المثال">Discuss the example</a><a href="https://github.com/Omarhamdii87/urea-check" data-ar="شفرة الأداة">Source code</a></footer>
+</body></html>
