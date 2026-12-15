@@ -6,6 +6,12 @@ Two fictional orders of 100 tonnes each give a total of 214 tCO₂e by either me
 
 The worksheet compares two ways of reading displayed numbers in the Egyptian defaults for the EU Carbon Border Adjustment Mechanism (CBAM). It cannot determine actual emissions, explain the differences or calculate what anyone owes.
 
+## Reproduce the comparison in Python
+
+[Read the worked notebook](https://nbviewer.org/github/Omarhamdii87/urea-check/blob/main/order-mix.ipynb) · [Open in Colab](https://colab.research.google.com/github/Omarhamdii87/urea-check/blob/main/order-mix.ipynb) · [Notebook source](order-mix.ipynb)
+
+Keep total mass at 200 tonnes and order 50 tonnes of 31021015 and 150 tonnes of 31021019. The component sum gives 247 tCO₂e and the published totals give 246. The notebook shows nine product mixes and checks the 220 kg outside the four detailed rows. It includes the input data and uses only the Python standard library.
+
 ## Try it offline
 
 Download the repository ZIP, extract it and open `index.html`. The four inputs stay in the browser. No account, installation or network request is needed to calculate. Use a decimal point or the Arabic decimal separator. The CSV uses the same English column names in either language so a reader can compare the two files directly.
